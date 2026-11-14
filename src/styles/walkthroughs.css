@@ -208,7 +208,7 @@
 }
 
 /* ---- Image lightbox ---- */
-.c-prose a:has(> img) { cursor: zoom-in; }
+.c-prose a:has(> img) { display: block; cursor: zoom-in; }
 
 .c-lightbox {
     position: fixed;

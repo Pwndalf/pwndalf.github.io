@@ -35,6 +35,15 @@
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/a006595f-717e-4108-b206-43c944e3f3aa.png",
     "description": "Breach is a medium difficulty Windows machine, where guest access to an SMB share is available. By leveraging write permissions on that SMB share, NTLMv2 hashes of a domain user are captured to obtain valid credentials. With access as a low-privileged domain user, a kerberoastable service account (svc_mssql) is revealed. After getting access to the service account, a Silver Ticket attack is performed to impersonate the Administrator user and gain access to Microsoft SQL Server. Through the xp_cmdshell feature, remote code execution is achieved as the svc_mssql service account. Finally, privilege escalation is performed by abusing the SeImpersonatePrivilege privilege."
   },
+  "build": {
+    "name": "Build",
+    "difficulty": "medium",
+    "os": "Linux",
+    "released": "05 Aug 2025",
+    "rating": "4.8",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f7f89d2-0a3a-4ac4-81ec-861fd7d26dcd.png",
+    "description": "Build is an easy-rated Linux machine which involves reading sensitive files from unauthenticated rsync shares, leading to exposing an encrypted Jenkins password. The attacker manages to decrypt the password, which allows them to access GitLab. The repository owned by the admin on GitLab has a webhook configured, allowing attackers to gain arbitrary code execution and a shell in the Docker container. The Docker container has access to MySQL and PowerDNS, both of which run on another container on the same Docker network. The container also has a mounted file called .rhosts, which is also mounted in the host machine&#039;s root directory. MySQL is misconfigured not to have the root&#039;s password, allowing an attacker to gain complete control over the database. The attacker can now either crack the admin&#039;s hash or directly modify the intern/admin DNS record pointing towards the attacking machine, assuming the same .rhosts file is mounted on the host machine too, allowing them to get a root session over Remote Shell Protocol (RSH)."
+  },
   "certificate": {
     "name": "Certificate",
     "difficulty": "hard",
@@ -89,6 +98,15 @@
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90d4-b56c-4328-a5c3-0b326d506afe.png",
     "description": "Forest is an easy Windows machine that showcases a Domain Controller (DC) for a domain in which Exchange Server has been installed. The DC allows anonymous LDAP binds, which are used to enumerate domain objects. The password for a service account with Kerberos pre-authentication disabled can be cracked to gain a foothold. The service account is found to be a member of the Account Operators group, which can be used to add users to privileged Exchange groups. The Exchange group membership is leveraged to gain DCSync privileges on the domain and dump the NTLM hashes, compromising the system."
   },
+  "help": {
+    "name": "Help",
+    "difficulty": "easy",
+    "os": "Linux",
+    "released": "19 Jan 2019",
+    "rating": "4.8",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90d5-782b-45be-9aea-8867a49a70d4.png",
+    "description": "Help is an Easy Linux box which has a GraphQL endpoint which can be enumerated get a set of credentials for a HelpDesk software. The software is vulnerable to blind SQL injection which can be exploited to get a password for SSH Login. Alternatively an unauthenticated arbitrary file upload can be exploited to get RCE. Then the kernel is found to be vulnerable and can be exploited to get a root shell."
+  },
   "job": {
     "name": "Job",
     "difficulty": "medium",
@@ -106,6 +124,15 @@
     "rating": "4.8",
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fa9fcff-0855-4822-89ba-eac02ceea809.png",
     "description": "Lock is an easy-difficulty Windows machine that involves enumerating a Gitea repository to find a Personal Access Token. This token is then used to deploy an ASPX web shell on the server, which provides an initial foothold. A password is then decrypted from an mRemoteNG configuration file, providing access to a new user account. Finally, a local privilege escalation vulnerability in the PDF24 application is exploited to obtain a shell with SYSTEM privileges."
+  },
+  "media": {
+    "name": "Media",
+    "difficulty": "medium",
+    "os": "Windows",
+    "released": "04 Sept 2025",
+    "rating": "4.6",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fc00b04-9a27-4db7-a521-e4eb36ff2c5b.png",
+    "description": "Media is a Medium difficulty machine that features an Apache XAMPP stack on Windows hosting a custom PHP web application.  The web application allows the upload of a Windows Media Player compatible file that can be leveraged to leak the NTLMv2 hash of the user account that opens it.  This hash can be cracked to obtain user credentials that can be used to authenticate to the target via SSH. Upon gaining initial access the source code of the application can be analyzed to determine the generate storage path of uploaded files on the web application which can lead to an NTFS Junction (directory symbolic link) attack to upload a malicious PHP web shell for RCE. Once a shell under the context of the web server&#039;s service account, players can abuse the SeTcbPrivilege - Act as part of the operating system, a Windows privilege that lets code impersonate any user and achieve administrative privileges. Alternative methods for privilege escalation involve regaining the SeImpersonate privilege to elevate to NT Authority\\SYSTEM."
   },
   "rebound": {
     "name": "Rebound",

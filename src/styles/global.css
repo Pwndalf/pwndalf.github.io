@@ -1091,6 +1091,13 @@ pre.astro-code code::-webkit-scrollbar-thumb:hover {
 }
 
 @media (max-width: 600px) {
+    /* Halve the vertical section spacing on phones so content isn't so spread out. */
+    .section { padding: 50px 0; }
+
+    /* The shorthand above resets padding-top, so restore the hero's clearance
+       under the fixed navbar (otherwise "01. Profile" slides under the menu). */
+    .section--hero { padding-top: calc(var(--nav-height) + 24px); }
+
     /* Hide the decorative terminal on phones — it's cramped and purely cosmetic. */
     .hero__terminal { display: none; }
 

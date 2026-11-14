@@ -266,10 +266,17 @@
 }
 
 .c-prose img {
+    display: block;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    margin: 16px 0;
+    margin: 0;
     max-width: 100%;
+}
+
+/* Image paragraph: match the 16px-above / 40px-below rhythm of code blocks
+   (pre.astro-code has margin-bottom: 40px) so captions sit evenly under both. */
+.c-prose p:has(> a > img) {
+    margin: 16px 0 40px;
 }
 
 .c-prose a {
