@@ -89,13 +89,63 @@ Then extracted it.
 $ tar -xf jenkins.tar.gz
 ```
 
+The archive unpacked to a complete Jenkins home directory.
+
+```
+$ ls jenkins_configuration/
+caches
+com.cloudbees.hudson.plugins.folder.config.AbstractFolderConfiguration.xml
+config.xml
+copy_reference_file.log
+fingerprints
+hudson.model.UpdateCenter.xml
+hudson.plugins.build_timeout.global.GlobalTimeOutConfiguration.xml
+hudson.plugins.build_timeout.operations.BuildStepOperation.xml
+hudson.plugins.git.GitSCM.xml
+hudson.plugins.git.GitTool.xml
+hudson.plugins.timestamper.TimestamperConfig.xml
+hudson.tasks.Mailer.xml
+hudson.tasks.Shell.xml
+hudson.triggers.SCMTrigger.xml
+identity.key.enc
+io.jenkins.plugins.junit.storage.JunitTestResultStorageConfiguration.xml
+jenkins.fingerprints.GlobalFingerprintConfiguration.xml
+jenkins.install.InstallUtil.lastExecVersion
+jenkins.install.UpgradeWizard.state
+jenkins.model.ArtifactManagerConfiguration.xml
+jenkins.model.GlobalBuildDiscarderConfiguration.xml
+jenkins.model.JenkinsLocationConfiguration.xml
+jenkins.security.ResourceDomainConfiguration.xml
+jenkins.tasks.filters.EnvVarsFilterGlobalConfiguration.xml
+jenkins.telemetry.Correlator.xml
+jobs
+logs
+nodeMonitors.xml
+nodes
+org.jenkinsci.plugin.gitea.servers.GiteaServers.xml
+org.jenkinsci.plugins.displayurlapi.DefaultDisplayURLProviderGlobalConfiguration.xml
+org.jenkinsci.plugins.workflow.flow.FlowExecutionList.xml
+org.jenkinsci.plugins.workflow.flow.GlobalDefaultFlowDurabilityLevel.xml
+org.jenkinsci.plugins.workflow.libs.GlobalLibraries.xml
+plugins
+queue.xml.bak
+secret.key
+secret.key.not-so-secret
+secrets
+updates
+userContent
+users
+war
+workspace
+```
+
+## Decrypting Jenkins Credentials
+
 I collected all the `config.xml` files, where Jenkins keeps stored credentials.
 
 ```
 $ find jenkins_configuration/ -name "config.xml" > configs.txt
 ```
-
-## Decrypting Jenkins Credentials
 
 > **Note:** Jenkins encrypts stored credentials with `secrets/master.key` and `secrets/hudson.util.Secret`. Both are in the backup, so [go-decrypt-jenkins](https://github.com/thesubtlety/go-decrypt-jenkins) can recover the plaintext from each config.
 

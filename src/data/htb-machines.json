@@ -89,6 +89,15 @@
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9e4d90cf-9430-4c02-848d-6ad68598878f.png",
     "description": "Escape is a Medium difficulty Windows Active Directory machine that starts with an SMB share that guest authenticated users can download a sensitive PDF file. Inside the PDF file temporary credentials are available for accessing an MSSQL service running on the machine. An attacker is able to force the MSSQL service to authenticate to his machine and capture the hash. It turns out that the service is running under a user account and the hash is crackable. Having a valid set of credentials an attacker is able to get command execution on the machine using WinRM. Enumerating the machine, a log file reveals the credentials for the user ryan.cooper. Further enumeration of the machine, reveals that a Certificate Authority is present and one certificate template is vulnerable to the ESC1 attack, meaning that users who are legible to use this template can request certificates for any other user on the domain including Domain Administrators. Thus, by exploiting the ESC1 vulnerability, an attacker is able to obtain a valid certificate for the Administrator account and then use it to get the hash of the administrator user."
   },
+  "fluffy": {
+    "name": "Fluffy",
+    "difficulty": "easy",
+    "os": "Windows",
+    "released": "24 May 2025",
+    "rating": "4.4",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9ef7ca21-a028-4a8d-9419-723364595db8.png",
+    "description": "Fluffy is an easy-difficulty Windows machine designed around an assumed breach scenario, where credentials for a low-privileged user are provided. By exploiting CVE-2025-24071, the credentials of another low-privileged user can be obtained. Further enumeration reveals the existence of ACLs over the winrm_svc and ca_svc accounts. WinRM can then be used to log in to the target using the winrc_svc account. Exploitation of an Active Directory Certificate service (ESC16) using the ca_svc account is required to obtain access to the Administrator account."
+  },
   "forest": {
     "name": "Forest",
     "difficulty": "easy",
@@ -134,6 +143,24 @@
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fc00b04-9a27-4db7-a521-e4eb36ff2c5b.png",
     "description": "Media is a Medium difficulty machine that features an Apache XAMPP stack on Windows hosting a custom PHP web application.  The web application allows the upload of a Windows Media Player compatible file that can be leveraged to leak the NTLMv2 hash of the user account that opens it.  This hash can be cracked to obtain user credentials that can be used to authenticate to the target via SSH. Upon gaining initial access the source code of the application can be analyzed to determine the generate storage path of uploaded files on the web application which can lead to an NTFS Junction (directory symbolic link) attack to upload a malicious PHP web shell for RCE. Once a shell under the context of the web server&#039;s service account, players can abuse the SeTcbPrivilege - Act as part of the operating system, a Windows privilege that lets code impersonate any user and achieve administrative privileges. Alternative methods for privilege escalation involve regaining the SeImpersonate privilege to elevate to NT Authority\\SYSTEM."
   },
+  "phantom": {
+    "name": "Phantom",
+    "difficulty": "medium",
+    "os": "Windows",
+    "released": "19 Aug 2025",
+    "rating": "4.8",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9fa21937-6077-44ce-8c36-2c4018b6127b.png",
+    "description": "Phantom is a medium difficulty Windows machine which highlights AD exploitation. Initial enumeration reveals a publicly accessible SMB Share containing an email file with a base64 encoded PDF attachment that leaks a domain password. After enumerating domain users and performing a password spray, valid credentials are discovered for the ibryant account. Further enumeration of network shares uncovers a VeraCrypt container, which, after cracking, discloses a VyOS router backup holding credentials. These credentials provide access to the lstanley account, which has sufficient rights to configure Resource-Based Constrained Delegation (RBCD). By abusing RBCD and leveraging S4U2Self/S4U2Proxy Kerberos delegation, we impersonate a Domain Admin and achieve full domain compromise."
+  },
+  "puppy": {
+    "name": "Puppy",
+    "difficulty": "medium",
+    "os": "Windows",
+    "released": "17 May 2025",
+    "rating": "4.8",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9ee8abd7-3161-462f-acb5-1cd9b72e9946.png",
+    "description": "Puppy is a Medium Difficulty machine that features a non-default SMB share called DEV. With the provided credentials for user levi.james, enumeration of the domain is possible. The enumeration reveals that this user has GenericWrite privileges over the Developers group. After adding Levi to this group, we can access the previously inaccessible DEV share. This share contains the backup of a KeePass database, which we can download, export the hash of and crack. The database reveals a plethora of username and password combinations. A password spray attack shows that one of the passwords is valid for user Ant.Edwards. Furthermore, this new user has GenericAll privileges over the user Adam.Silver, which allow us to change their password to a password of our choice. After the password is changed, we must re-enable Adam's account, as it has been disabled, which then allows us to connect to the remote system over WinRM. Lateral movement is achieved by finding the backup of a website, which contains credentials for user Steph.cooper. Finally, privileges are escalated through DPAPI credentials that are decrypted using Steph's password. The credentials revealed belong to Steph.cooper_adm, presumably the Administrative account of Steph, and a connection can be made over WinRM."
+  },
   "rebound": {
     "name": "Rebound",
     "difficulty": "insane",
@@ -178,5 +205,14 @@
     "rating": "4.8",
     "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f2d4e31-904e-4756-90fe-3d6872323ca1.png",
     "description": "Voleur is a medium-difficulty Windows machine designed around an assumed breach scenario, where the attacker is provided with low-privileged user credentials. The machine features an Active Directory environment, and NTLM authentication is disabled.  After Kerberos configuration and network enumeration, a password-protected Excel file is found on an exposed SMB share. We extract its password hash, crack it to recover the password, and use that password to access the spreadsheet. Enumeration reveals a service account with WriteSPN rights, which enables a targeted Kerberoasting attack that recovers credentials and grants remote access to the host. A previously deleted domain user is restored using group privileges, and a DPAPI-protected credential blob is recovered, which is decrypted with the user’s password to reveal a higher-privilege account. These credentials lead to discovering an SSH private key for a backup service account, allowing access to a Linux subsystem over a nonstandard port. From this, the NTDS.dit, SYSTEM, and SECURITY backup files are extracted and used to recover the Administrator&#039;s NT hash, ultimately allowing access as the Administrator."
+  },
+  "vulncicada": {
+    "name": "VulnCicada",
+    "difficulty": "medium",
+    "os": "Windows",
+    "released": "03 Jul 2025",
+    "rating": "4.4",
+    "avatar": "https://cdn.services-k8s.prod.aws.htb.systems/content/machines/avatar/9f3d3ede-372d-446b-bf9c-62a8f2bc372b.png",
+    "description": "VulnCicada is a Medium Windows Active Directory machine that involves discovering a password inside an image on a public share. With that password an attacker is able to discover that the machine is vulnerable to ESC8 and can use Kerberos relaying to bypass self-relay restrictions in order to get a certificate as the machine account itself. With this new certificate, we are able to dump the hashes of the Administrator user and thus compromise the whole domain."
   }
 }

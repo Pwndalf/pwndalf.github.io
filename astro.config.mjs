@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 // Recognised shell prompts at the start of a console line. The matched part is
 // coloured as the prompt (accent), the remainder as the typed command.
-const PROMPT_RE = /^((?:\*Evil-WinRM\* )?PS [^>]*>|[A-Za-z]:\\[^>]*>|SQL \([^)]*\)[^>]*>|smb: [^>]*>|\$|#)((?<=>).*|\s.*)?$/;
+const PROMPT_RE = /^((?:\*Evil-WinRM\* )?PS [^>]*>|[A-Za-z]:\\[^>]*>|SQL \([^)]*\)[^>]*>|smb: [^>]*>|ftp>|\$|#)((?<=>).*|\s.*)?$/;
 
 function textOf(node) {
   if (node.type === 'text') return node.value;
